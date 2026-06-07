@@ -1,0 +1,16 @@
+{
+  "name": "seif-elwarwary-github-io",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/rss": "latest",
+    "astro": "latest"
+  },
+  "devDependencies": {}
+}
