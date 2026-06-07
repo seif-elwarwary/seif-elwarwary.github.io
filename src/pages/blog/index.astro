@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout
+  title="Blog - Seif Elwarwary"
+  description="Engineering notes and research journal entries on systems, databases, kernels, GPUs, distributed systems, Rust, and Rune."
+>
+  <div class="site-shell">
+    <header class="topbar">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="/">
+          <span class="brand-mark">SE</span>
+          <span>Seif Elwarwary</span>
+        </a>
+        <div class="nav-links">
+          <a href="/#work">Work</a>
+          <a href="/blog/">Blog</a>
+          <a href="/#about">About</a>
+          <a class="nav-cta" href="mailto:seifelwarwary@gmail.com">Get in touch</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h1>Blog</h1>
+          <p>
+            Draft outlines and research notes on systems engineering, database internals, kernels,
+            GPUs, distributed systems, Rust, and Rune.
+          </p>
+        </div>
+        <div class="blog-list">
+          {
+            posts.map((post) => (
+              <a class="post-row" href={`/blog/${post.id}/`}>
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {post.data.pubDate.toLocaleDateString("en", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric"
+                  })}
+                </time>
+                <div>
+                  <h2>{post.data.title}</h2>
+                  <p>{post.data.description}</p>
+                  <div class="meta">
+                    {post.data.tags.map((tag) => (
+                      <span class="tag">{tag}</span>
+                    ))}
+                  </div>
+                </div>
+                <span class="post-status">{post.data.status.replace("-", " ")}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </main>
+  </div>
+</BaseLayout>

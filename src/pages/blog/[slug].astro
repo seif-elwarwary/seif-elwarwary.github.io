@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post }
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={`${post.data.title} - Seif Elwarwary`} description={post.data.description}>
+  <div class="site-shell">
+    <header class="topbar">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="/">
+          <span class="brand-mark">SE</span>
+          <span>Seif Elwarwary</span>
+        </a>
+        <div class="nav-links">
+          <a href="/#work">Work</a>
+          <a href="/blog/">Blog</a>
+          <a href="/#about">About</a>
+          <a class="nav-cta" href="mailto:seifelwarwary@gmail.com">Get in touch</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <article class="article">
+        <header>
+          <p class="article-meta">
+            {post.data.pubDate.toLocaleDateString("en", {
+              month: "long",
+              day: "numeric",
+              year: "numeric"
+            })}
+            / {post.data.status.replace("-", " ")}
+          </p>
+          <h1>{post.data.title}</h1>
+          <p>{post.data.description}</p>
+          <div class="meta">
+            {post.data.tags.map((tag) => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        </header>
+        <div class="article-body">
+          <Content />
+        </div>
+      </article>
+    </main>
+  </div>
+</BaseLayout>

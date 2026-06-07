@@ -1,0 +1,229 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("blog"))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4);
+
+const projects = [
+  {
+    name: "Chimera",
+    href: "https://github.com/seif-elwarwary/chimera",
+    summary:
+      "Research-grade GPU query execution in Rust, exploring vectorized operators, backend abstraction, and database acceleration paths.",
+    tags: ["Rust", "GPU", "Database engine", "Query execution"]
+  },
+  {
+    name: "LSM",
+    href: "https://github.com/seif-elwarwary/lsm",
+    summary:
+      "Storage-engine experiments around log-structured merge trees, write paths, compaction, and durable data layout.",
+    tags: ["Rust", "Storage", "Databases", "Internals"]
+  },
+  {
+    name: "FST",
+    href: "https://github.com/seif-elwarwary/fst",
+    summary:
+      "Distributed fault-tolerant file storage work, with Rust services, metadata management, replication, and sharding on the roadmap.",
+    tags: ["Rust", "Distributed systems", "Storage", "PostgreSQL"]
+  },
+  {
+    name: "Private systems work",
+    href: "",
+    summary:
+      "Current Rust systems projects that stay public-safe here: low-level infrastructure, execution models, and database-adjacent research.",
+    tags: ["Rust", "Systems", "Runtime", "Research"]
+  }
+];
+---
+
+<BaseLayout>
+  <div class="site-shell">
+    <header class="topbar">
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="/" aria-label="Seif Elwarwary home">
+          <span class="brand-mark">SE</span>
+          <span>Seif Elwarwary</span>
+        </a>
+        <div class="nav-links">
+          <a href="#work">Work</a>
+          <a href="/blog/">Blog</a>
+          <a href="#about">About</a>
+          <a class="nav-cta" href="mailto:seifelwarwary@gmail.com">Get in touch</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="home-title">
+        <div class="container hero-grid">
+          <div>
+            <h1 id="home-title">Seif Elwarwary</h1>
+            <p class="hero-copy">
+              I build low-level systems, database internals, and Rust infrastructure for hard performance
+              and reliability problems.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href="mailto:seifelwarwary@gmail.com">Get in touch</a>
+              <a class="button secondary" href="#work">View work</a>
+            </div>
+            <div class="signal-line" aria-label="Focus areas">
+              <span>Focus<strong>Systems engineering</strong></span>
+              <span>Core<strong>Databases and storage</strong></span>
+              <span>Language<strong>Rust and Rune</strong></span>
+            </div>
+          </div>
+
+          <aside class="system-panel" aria-label="Systems focus trace">
+            <div class="panel-header">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span>execution-trace.log</span>
+            </div>
+            <div class="trace">
+              <div class="trace-row">
+                <code>kernel</code>
+                <span>map data movement to predictable execution paths</span>
+                <b>hot</b>
+              </div>
+              <div class="trace-row">
+                <code>storage</code>
+                <span>shape writes, compaction, metadata, and recovery</span>
+                <b>durable</b>
+              </div>
+              <div class="trace-row">
+                <code>gpu</code>
+                <span>test query operators against parallel hardware limits</span>
+                <b>wide</b>
+              </div>
+              <div class="trace-row">
+                <code>runtime</code>
+                <span>study language machinery, schedulers, and execution models</span>
+                <b>sharp</b>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section paper" id="work" aria-labelledby="work-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="work-title">Selected Work</h2>
+            <p>
+              Current work centers on systems and database engineering. Public repositories are linked;
+              private work is summarized without exposing private implementation details.
+            </p>
+          </div>
+
+          <div class="work-ledger">
+            {
+              projects.map((project) => (
+                <article class="work-row">
+                  <div>
+                    <h3>{project.name}</h3>
+                    <div class="meta">
+                      {project.tags.map((tag) => (
+                        <span class="tag">{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                  <p>{project.summary}</p>
+                  {
+                    project.href ? (
+                      <a class="row-link" href={project.href} target="_blank" rel="noreferrer">
+                        View repo
+                      </a>
+                    ) : (
+                      <span class="row-link" aria-label="Private work">
+                        Private
+                      </span>
+                    )
+                  }
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="section lab-band" id="about" aria-labelledby="about-title">
+        <div class="container about-grid">
+          <div>
+            <div class="section-head">
+              <h2 id="about-title">About</h2>
+            </div>
+            <p class="about-copy">
+              I like software where the details matter: memory layout, query plans, storage paths,
+              execution kernels, replication, and the boundary between language design and systems design.
+            </p>
+          </div>
+          <dl class="stack-list">
+            <div>
+              <dt>Systems</dt>
+              <dd>Kernels, runtimes, storage engines, low-level services.</dd>
+            </div>
+            <div>
+              <dt>Databases</dt>
+              <dd>Query execution, LSM trees, metadata, distributed storage.</dd>
+            </div>
+            <div>
+              <dt>Hardware</dt>
+              <dd>GPU acceleration, parallel operators, data movement.</dd>
+            </div>
+            <div>
+              <dt>Writing</dt>
+              <dd>Engineering notes and research journal entries.</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="blog-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="blog-title">Blog</h2>
+            <p>
+              Draft outlines for systems notes, database internals, kernels, GPUs, distributed systems,
+              Rust, and Rune.
+            </p>
+          </div>
+          <div class="blog-list">
+            {
+              posts.map((post) => (
+                <a class="post-row" href={`/blog/${post.id}/`}>
+                  <time datetime={post.data.pubDate.toISOString()}>
+                    {post.data.pubDate.toLocaleDateString("en", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric"
+                    })}
+                  </time>
+                  <div>
+                    <h3>{post.data.title}</h3>
+                    <p>{post.data.description}</p>
+                  </div>
+                  <span class="post-status">{post.data.status.replace("-", " ")}</span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <span>Seif Elwarwary</span>
+        <div class="footer-links">
+          <a href="mailto:seifelwarwary@gmail.com">Email</a>
+          <a href="https://github.com/seif-elwarwary" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/seifelwarwary" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="/rss.xml">RSS</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+</BaseLayout>
